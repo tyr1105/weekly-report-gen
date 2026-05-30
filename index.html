@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- SEO Meta Tags -->
+  <title>AI周报生成器 - 一键生成专业工作周报 | 免费在线工具</title>
+  <meta name="description" content="免费在线AI周报生成器，输入工作要点即可一键生成专业周报。支持正式、简洁、详细、KPI导向、幽默等多种风格，支持导出文本和复制到剪贴板。">
+  <meta name="keywords" content="周报生成器,工作周报,AI周报,周报模板,周报格式,工作汇报,在线工具">
+  <meta name="author" content="tyr1105">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tyr1105.github.io/weekly-report-gen/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI周报生成器 - 一键生成专业工作周报">
+  <meta property="og:description" content="免费在线AI周报生成器，输入工作要点即可一键生成专业周报。支持多种风格和导出功能。">
+  <meta property="og:url" content="https://tyr1105.github.io/weekly-report-gen/">
+  <meta property="og:site_name" content="AI周报生成器">
+  <meta property="og:locale" content="zh_CN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI周报生成器 - 一键生成专业工作周报">
+  <meta name="twitter:description" content="免费在线AI周报生成器，输入工作要点即可一键生成专业周报。">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI周报生成器",
+    "description": "免费在线AI周报生成器，输入工作要点即可一键生成专业周报",
+    "url": "https://tyr1105.github.io/weekly-report-gen/",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "CNY"
+    },
+    "inLanguage": "zh-CN",
+    "author": {
+      "@type": "Person",
+      "name": "tyr1105"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-icon">📝</span>
+        <h1>AI周报生成器</h1>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-icon" title="切换深色模式" aria-label="切换深色模式">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 英雄区域 -->
+    <section class="hero">
+      <h2>一键生成专业周报</h2>
+      <p>输入你的工作要点，AI智能帮你整理成专业格式的工作周报</p>
+      <div class="week-info" id="weekInfo"></div>
+    </section>
+
+    <!-- 输入区域 -->
+    <section class="input-section">
+      <!-- 基本信息 -->
+      <div class="card basic-info-card">
+        <h3 class="card-title">📋 基本信息</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nameInput">姓名</label>
+            <input type="text" id="nameInput" placeholder="请输入你的姓名" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="deptInput">部门</label>
+            <input type="text" id="deptInput" placeholder="例如：技术部/产品部">
+          </div>
+          <div class="form-group">
+            <label for="projectInput">项目/团队</label>
+            <input type="text" id="projectInput" placeholder="例如：用户增长项目组">
+          </div>
+          <div class="form-group">
+            <label for="styleSelect">报告风格</label>
+            <select id="styleSelect">
+              <option value="formal">👔 正式 (Formal)</option>
+              <option value="concise">✂️ 简洁 (Concise)</option>
+              <option value="detailed">📊 详细 (Detailed)</option>
+              <option value="kpi">📈 KPI导向</option>
+              <option value="humorous">😄 自嘲幽默</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 本周工作 -->
+      <div class="card">
+        <h3 class="card-title">💼 本周工作</h3>
+        <p class="card-desc">每行一条工作要点，支持描述进度（如：完成90%）</p>
+        <textarea id="workInput" rows="8" placeholder="完成用户登录模块重构&#10;修复了3个线上bug（完成100%）&#10;参与需求评审会议3次&#10;编写接口文档12个（完成100%）&#10;优化首页加载速度，提升30%"></textarea>
+      </div>
+
+      <!-- 下周计划 -->
+      <div class="card">
+        <h3 class="card-title">📅 下周计划</h3>
+        <p class="card-desc">每行一条下周计划</p>
+        <textarea id="planInput" rows="5" placeholder="完成支付模块开发&#10;参加技术分享会&#10;与设计团队对接新版UI"></textarea>
+      </div>
+
+      <!-- 需要协调 -->
+      <div class="card">
+        <h3 class="card-title">🤝 需要协调</h3>
+        <p class="card-desc">需要其他部门或同事协助的事项</p>
+        <textarea id="coordInput" rows="3" placeholder="需要运维部门协助部署测试环境&#10;需要产品确认消息推送需求细节"></textarea>
+      </div>
+
+      <!-- 个人成长 -->
+      <div class="card">
+        <h3 class="card-title">🌱 个人成长</h3>
+        <p class="card-desc">本周学到了什么、有什么收获</p>
+        <textarea id="growthInput" rows="3" placeholder="学习了Docker容器化部署&#10;阅读了《重构》第3章"></textarea>
+      </div>
+
+      <!-- 生成按钮 -->
+      <div class="action-bar">
+        <button id="generateBtn" class="btn btn-primary btn-large">
+          <span class="btn-icon-left">✨</span>
+          生成周报
+        </button>
+        <button id="clearBtn" class="btn btn-secondary">
+          🗑️ 清空
+        </button>
+      </div>
+    </section>
+
+    <!-- 输出区域 -->
+    <section class="output-section" id="outputSection" style="display:none;">
+      <div class="card output-card">
+        <div class="output-header">
+          <h3 class="card-title">📄 生成结果</h3>
+          <div class="output-actions">
+            <button id="copyBtn" class="btn btn-outline" title="复制到剪贴板">
+              📋 复制
+            </button>
+            <button id="downloadBtn" class="btn btn-outline" title="下载文本文件">
+              💾 下载
+            </button>
+            <button id="printBtn" class="btn btn-outline" title="打印">
+              🖨️ 打印
+            </button>
+          </div>
+        </div>
+        <div class="output-toolbar">
+          <label class="toolbar-label">切换风格预览：</label>
+          <div class="style-chips" id="styleChips"></div>
+        </div>
+        <pre class="output-content" id="outputContent"></pre>
+        <div id="copyToast" class="toast">✅ 已复制到剪贴板</div>
+      </div>
+    </section>
+
+    <!-- 高级版推广 -->
+    <section class="premium-section">
+      <div class="card premium-card">
+        <div class="premium-badge">即将上线</div>
+        <div class="premium-content">
+          <h3>⭐ 高级版</h3>
+          <ul class="premium-features">
+            <li>🤖 解锁AI智能生成</li>
+            <li>📄 一键导出Word/PDF</li>
+            <li>🎨 更多精美模板</li>
+            <li>📊 数据可视化图表</li>
+            <li>☁️ 云端保存历史记录</li>
+          </ul>
+          <div class="premium-price">
+            <span class="price-amount">¥9.9</span>
+            <span class="price-period">/月</span>
+          </div>
+          <button class="btn btn-premium" disabled>即将上线，敬请期待</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 支持我们 -->
+    <section class="support-section">
+      <div class="card support-card">
+        <p>觉得这个工具有用？<strong>支持我们</strong>继续开发更多好用的工具！</p>
+        <a href="#" class="btn btn-support">❤️ 支持我们</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 AI周报生成器 · 由 <a href="https://tyr1105.github.io" target="_blank" rel="noopener">tyr1105</a> 提供技术支持</p>
+      <p class="footer-sub">本工具完全在浏览器端运行，不上传任何数据</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
